@@ -28,7 +28,10 @@ export default function RootLayout({
       className={cn("antialiased", fontSans.variable, fontMono.variable, "font-serif", notoSerif.variable)}
     >
       <body>
-        <ThemeProvider>{children}</ThemeProvider>
+        {/* <ThemeProvider></ThemeProvider> */}
+        <main>
+          {children}
+        </main>
       </body>
     </html>
   )
