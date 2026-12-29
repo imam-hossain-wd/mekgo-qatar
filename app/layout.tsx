@@ -4,6 +4,7 @@ import "./globals.css"
 import { ThemeProvider } from "@/components/theme-provider"
 import { cn } from "@/lib/utils";
 import { Footer } from "@/components/Shared/Footer/Footer";
+import { Navbar } from "@/components/Shared/Navbar/Navbar";
 
 const notoSerif = Noto_Serif({subsets:['latin'],variable:'--font-serif'});
 
@@ -31,6 +32,7 @@ export default function RootLayout({
       <body>
         {/* <ThemeProvider></ThemeProvider> */}
         <main>
+          <Navbar />
           {children}
           <Footer />
         </main>
