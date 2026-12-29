@@ -3,6 +3,7 @@ import { Geist, Geist_Mono, Noto_Serif } from "next/font/google"
 import "./globals.css"
 import { ThemeProvider } from "@/components/theme-provider"
 import { cn } from "@/lib/utils";
+import { Footer } from "@/components/Shared/Footer/Footer";
 
 const notoSerif = Noto_Serif({subsets:['latin'],variable:'--font-serif'});
 
@@ -31,6 +32,7 @@ export default function RootLayout({
         {/* <ThemeProvider></ThemeProvider> */}
         <main>
           {children}
+          <Footer />
         </main>
       </body>
     </html>
