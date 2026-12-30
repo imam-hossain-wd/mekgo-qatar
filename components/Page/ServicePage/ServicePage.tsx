@@ -1,8 +1,6 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import {
     RiArrowRightLine,
-    RiArrowRightUpLine,
     RiPhoneLine,
     RiWhatsappLine,
     RiTimeFill,
@@ -11,7 +9,6 @@ import {
     RiSparklingFill,
     RiToolsLine,
     RiCheckDoubleLine,
-    RiStarFill,
     RiCustomerService2Fill,
 } from "@remixicon/react";
 import { services } from "@/data/services/services";

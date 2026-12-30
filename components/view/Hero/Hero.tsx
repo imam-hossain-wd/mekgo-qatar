@@ -5,20 +5,16 @@ import {
     RiWhatsappLine,
     RiShieldCheckFill,
     RiTimeLine,
-    RiStarFill,
-    RiMapPinLine,
     RiToolsLine,
     RiBatteryChargeLine,
     RiCheckDoubleLine,
-    RiFlashlightFill,
 } from "@remixicon/react";
 import { SiteConfig } from "@/config/siteConfig";
 
-
 const trustPillars = [
-    { icon: RiTimeLine, label: "10–30 min response" },
+    { icon: RiTimeLine, label: `${SiteConfig.responseTime} response` },
     { icon: RiShieldCheckFill, label: "ASE-certified mechanics" },
-    { icon: RiCheckDoubleLine, label: "100% transparent pricing" },
+    { icon: RiCheckDoubleLine, label: "Transparent pricing" },
     { icon: RiToolsLine, label: "All makes & models" },
 ];
 
@@ -30,45 +26,99 @@ const quickStats = [
 
 export function Hero() {
     return (
-        <section className="relative isolate overflow-hidden bg-background">
-            {/* Atmospheric background */}
+        <section className="relative isolate overflow-hidden bg-zinc-950 text-white">
+            {/* ============================================================
+                LAYER 1 — Deep atmospheric glows
+            ============================================================ */}
+            <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
+                {/* Primary red bloom — top center */}
+                <div className="absolute left-1/2 top-[-25%] h-[700px] w-[1200px] -translate-x-1/2 rounded-full bg-primary/25 blur-[160px]" />
+                {/* Right-side warm glow */}
+                <div className="absolute top-1/3 -right-32 h-[500px] w-[500px] rounded-full bg-primary/15 blur-[140px]" />
+                {/* Bottom-left cool accent */}
+                <div className="absolute -bottom-40 -left-32 h-[500px] w-[500px] rounded-full bg-primary/10 blur-[130px]" />
+            </div>
+
+            {/* ============================================================
+                LAYER 2 — Grid pattern with radial fade
+            ============================================================ */}
             <div
                 aria-hidden
-                className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_80%_60%_at_50%_-10%,oklch(0.514_0.222_16.935/0.14),transparent_60%),radial-gradient(ellipse_60%_50%_at_90%_90%,oklch(0.514_0.222_16.935/0.08),transparent_55%)]"
-            />
-            <div
-                aria-hidden
-                className="pointer-events-none absolute inset-0 -z-10 bg-[linear-gradient(to_right,oklch(0_0_0/0.035)_1px,transparent_1px),linear-gradient(to_bottom,oklch(0_0_0/0.035)_1px,transparent_1px)] bg-[size:56px_56px] [mask-image:radial-gradient(ellipse_70%_60%_at_50%_40%,black,transparent_80%)]"
+                className="pointer-events-none absolute inset-0 -z-10 opacity-[0.07]"
+                style={{
+                    backgroundImage: `
+                        linear-gradient(to right, currentColor 1px, transparent 1px),
+                        linear-gradient(to bottom, currentColor 1px, transparent 1px)
+                    `,
+                    backgroundSize: "56px 56px",
+                    maskImage:
+                        "radial-gradient(ellipse 75% 65% at 50% 40%, black 20%, transparent 75%)",
+                    WebkitMaskImage:
+                        "radial-gradient(ellipse 75% 65% at 50% 40%, black 20%, transparent 75%)",
+                }}
             />
 
-            <div className="mx-auto max-w-7xl px-4 pt-14 pb-16 sm:px-6 sm:pt-20 lg:px-8 lg:pt-28 lg:pb-24">
+            {/* ============================================================
+                LAYER 3 — Diagonal speed beams
+            ============================================================ */}
+            <div
+                aria-hidden
+                className="pointer-events-none absolute inset-0 -z-10 overflow-hidden"
+            >
+                <div className="absolute -top-40 left-[18%] h-[1200px] w-[1.5px] rotate-[22deg] bg-gradient-to-b from-transparent via-primary/35 to-transparent" />
+                <div className="absolute -top-40 left-[26%] h-[1200px] w-px rotate-[22deg] bg-gradient-to-b from-transparent via-primary/20 to-transparent" />
+                <div className="absolute -top-40 right-[20%] h-[1200px] w-[1.5px] rotate-[22deg] bg-gradient-to-b from-transparent via-primary/25 to-transparent" />
+                <div className="absolute -top-40 right-[28%] h-[1200px] w-px rotate-[22deg] bg-gradient-to-b from-transparent via-primary/15 to-transparent" />
+            </div>
+
+            {/* ============================================================
+                LAYER 4 — Film grain texture
+            ============================================================ */}
+            <div
+                aria-hidden
+                className="pointer-events-none absolute inset-0 -z-10 opacity-[0.12] mix-blend-overlay"
+                style={{
+                    backgroundImage: `url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' /%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.4'/%3E%3C/svg%3E")`,
+                }}
+            />
+
+            {/* ============================================================
+                CONTENT
+            ============================================================ */}
+            <div className="mx-auto max-w-7xl px-4 pt-16 pb-20 sm:px-6 sm:pt-24 lg:px-8 lg:pt-28 lg:pb-28">
                 <div className="grid items-center gap-12 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16">
-                    {/* ===== LEFT: Content ===== */}
+                    {/* ==================== LEFT: CONTENT ==================== */}
                     <div className="max-w-2xl">
                         {/* Live badge */}
-                        <div className="inline-flex items-center gap-2 rounded-full border border-primary/20 bg-primary/5 px-3.5 py-1.5 text-xs font-medium tracking-wide text-primary">
+                        <div className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3.5 py-1.5 backdrop-blur-md">
                             <span className="relative flex size-2">
-                                <span className="absolute inline-flex size-full animate-ping rounded-full bg-primary opacity-60" />
+                                <span className="absolute inline-flex size-full animate-ping rounded-full bg-primary opacity-75" />
                                 <span className="relative inline-flex size-2 rounded-full bg-primary" />
                             </span>
-                            24/7 Doorstep Service · {SiteConfig.location}, {SiteConfig.country}
+                            <span className="text-xs font-semibold uppercase tracking-wider text-white/90">
+                                24/7 Doorstep Service · {SiteConfig.location},{" "}
+                                {SiteConfig.country}
+                            </span>
                         </div>
 
                         {/* H1 */}
-                        <h1 className="mt-6 text-balance text-4xl font-semibold tracking-tight text-foreground sm:text-5xl lg:text-[3.75rem] lg:leading-[1.04]">
+                        <h1 className="mt-7 text-balance text-4xl font-semibold leading-[1.05] tracking-tight text-white sm:text-5xl lg:text-[3.75rem] xl:text-[4rem] xl:leading-[1.02]">
                             Car trouble?{" "}
-                            <span className="relative whitespace-nowrap text-primary">
-                                We come to you
+                            <span className="relative inline-block whitespace-nowrap">
+                                <span className="relative z-10 italic text-primary">
+                                    We come to you
+                                </span>
+                                {/* Hand-drawn underline */}
                                 <svg
                                     aria-hidden
-                                    viewBox="0 0 300 12"
-                                    className="absolute -bottom-2 left-0 h-3 w-full text-primary/40"
+                                    viewBox="0 0 320 12"
+                                    className="absolute -bottom-2 left-0 h-3 w-full text-primary/50"
                                     preserveAspectRatio="none"
                                 >
                                     <path
-                                        d="M2 9C60 3 140 2 298 7"
+                                        d="M3 9C80 2 180 1 317 6"
                                         stroke="currentColor"
-                                        strokeWidth="3"
+                                        strokeWidth="4"
                                         fill="none"
                                         strokeLinecap="round"
                                     />
@@ -78,95 +128,79 @@ export function Hero() {
                         </h1>
 
                         {/* Subheading */}
-                        <p className="mt-7 max-w-xl text-lg leading-relaxed text-muted-foreground sm:text-xl">
+                        <p className="mt-8 max-w-xl text-lg leading-relaxed text-white/70 sm:text-xl">
                             Certified mobile mechanics delivering{" "}
-                            <strong className="font-medium text-foreground">
-                                on-site diagnostics, battery replacement, and full repairs
+                            <strong className="font-semibold text-white">
+                                on-site diagnostics, battery replacement, and full
+                                repairs
                             </strong>{" "}
                             across {SiteConfig.city}. In{" "}
-                            <strong className="font-medium text-foreground">
+                            <strong className="font-semibold text-white">
                                 {SiteConfig.responseTime}
                             </strong>
                             , with upfront pricing you can trust.
                         </p>
 
                         {/* CTAs */}
-                        <div className="mt-9 flex flex-wrap items-center gap-3">
+                        <div className="mt-10 flex flex-wrap items-center gap-3">
                             <Link
                                 href={SiteConfig.numberCallLink}
-                                className="group inline-flex h-12 items-center gap-2 rounded-xl bg-primary px-6 text-sm font-semibold text-primary-foreground shadow-lg shadow-primary/25 transition-all hover:bg-primary/90 hover:shadow-xl hover:shadow-primary/30 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+                                className="group relative inline-flex h-13 items-center gap-2 overflow-hidden rounded-xl bg-primary px-7 text-sm font-bold text-primary-foreground shadow-2xl shadow-primary/40 transition-all hover:shadow-primary/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
                             >
-                                <RiPhoneLine className="size-4.5" />
-                                Call for dispatch
-                                <RiArrowRightLine className="size-4 transition-transform group-hover:translate-x-0.5" />
+                                <span className="absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/25 to-transparent transition-transform duration-700 group-hover:translate-x-full" />
+                                <RiPhoneLine className="relative size-4.5" />
+                                <span className="relative">{SiteConfig?.displayNumber}</span>
+                                <RiArrowRightLine className="relative size-4 transition-transform group-hover:translate-x-0.5" />
                             </Link>
 
                             <Link
                                 href={SiteConfig.whatsappCallLink}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="inline-flex h-12 items-center gap-2 rounded-xl border border-border bg-background px-6 text-sm font-semibold text-foreground transition-colors hover:bg-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+                                className="inline-flex h-13 items-center gap-2 rounded-xl border border-white/20 bg-white/5 px-7 text-sm font-semibold text-white backdrop-blur-md transition-all hover:border-white/40 hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white/40"
                             >
                                 <RiWhatsappLine className="size-4.5 text-[#25D366]" />
                                 WhatsApp us
                             </Link>
-
-                            <Link
-                                href="/services"
-                                className="inline-flex h-12 items-center gap-1.5 px-2 text-sm font-medium text-muted-foreground underline-offset-4 transition-colors hover:text-foreground hover:underline"
-                            >
-                                Browse services
-                                <RiArrowRightLine className="size-4" />
-                            </Link>
                         </div>
 
                         {/* Trust pillars */}
-                        <ul className="mt-10 grid grid-cols-2 gap-x-6 gap-y-3 sm:max-w-lg">
+                        <ul className="mt-12 grid grid-cols-1 gap-x-6 gap-y-3 sm:grid-cols-2 sm:max-w-lg">
                             {trustPillars.map(({ icon: Icon, label }) => (
                                 <li
                                     key={label}
-                                    className="flex items-center gap-2 text-sm text-muted-foreground"
+                                    className="flex items-center gap-2.5 text-sm text-white/70"
                                 >
-                                    <Icon className="size-4.5 shrink-0 text-primary" />
+                                    <span className="flex size-5 shrink-0 items-center justify-center rounded-md bg-primary/15">
+                                        <Icon className="size-3.5 text-primary" />
+                                    </span>
                                     {label}
                                 </li>
                             ))}
                         </ul>
-
-                        {/* Social proof */}
-                        <div className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-3 border-t border-border pt-6">
-                            <div className="flex items-center gap-1.5">
-                                <div className="flex items-center gap-0.5 text-primary">
-                                    {Array.from({ length: 5 }).map((_, i) => (
-                                        <RiStarFill key={i} className="size-4" />
-                                    ))}
-                                </div>
-                                <span className="text-sm font-semibold text-foreground">
-                                    4.9
-                                </span>
-                                <span className="text-sm text-muted-foreground">
-                                    · 1,200+ repairs
-                                </span>
-                            </div>
-                            <div className="flex items-center gap-1.5 text-sm text-muted-foreground">
-                                <RiMapPinLine className="size-4 text-primary" />
-                                Serving {SiteConfig.serviceAreas.length}+ neighborhoods
-                            </div>
-                        </div>
                     </div>
 
-                    {/* ===== RIGHT: Live Dispatch Board ===== */}
+                    {/* ==================== RIGHT: LIVE DISPATCH BOARD ==================== */}
                     <div className="relative">
-                        <div className="relative overflow-hidden rounded-3xl border border-border bg-card shadow-2xl shadow-black/5">
+                        {/* Glow behind card */}
+                        <div
+                            aria-hidden
+                            className="pointer-events-none absolute -inset-8 -z-10 rounded-[3rem] bg-primary/10 blur-3xl"
+                        />
+
+                        <div className="relative overflow-hidden rounded-3xl border border-white/10 bg-black/40 shadow-2xl shadow-black/60 backdrop-blur-xl">
                             {/* Card header */}
-                            <div className="flex items-center justify-between border-b border-border bg-secondary/50 px-6 py-4">
+                            <div className="flex items-center justify-between border-b border-white/10 bg-white/[0.03] px-6 py-4">
                                 <div className="flex items-center gap-2">
-                                    <span className="size-2.5 rounded-full bg-primary" />
-                                    <span className="text-sm font-semibold text-foreground">
+                                    <span className="relative flex size-2.5">
+                                        <span className="absolute inline-flex size-full animate-ping rounded-full bg-primary opacity-75" />
+                                        <span className="relative inline-flex size-2.5 rounded-full bg-primary" />
+                                    </span>
+                                    <span className="text-sm font-semibold text-white">
                                         Live Dispatch Board
                                     </span>
                                 </div>
-                                <span className="rounded-full bg-primary/10 px-2.5 py-1 text-xs font-medium text-primary">
+                                <span className="rounded-full border border-primary/30 bg-primary/15 px-2.5 py-1 text-xs font-semibold text-primary">
                                     Active now
                                 </span>
                             </div>
@@ -175,15 +209,15 @@ export function Hero() {
                             <div className="space-y-5 p-6">
                                 <div>
                                     <div className="flex items-center justify-between text-sm">
-                                        <span className="font-medium text-foreground">
+                                        <span className="font-medium text-white">
                                             Next available mechanic
                                         </span>
-                                        <span className="font-mono text-xs text-muted-foreground">
+                                        <span className="font-mono text-xs text-white/60">
                                             ETA ~12 min
                                         </span>
                                     </div>
-                                    <div className="mt-3 h-2 overflow-hidden rounded-full bg-secondary">
-                                        <div className="h-full w-3/4 rounded-full bg-primary" />
+                                    <div className="mt-3 h-2 overflow-hidden rounded-full bg-white/10">
+                                        <div className="h-full w-3/4 rounded-full bg-primary shadow-sm shadow-primary/50" />
                                     </div>
                                 </div>
 
@@ -194,23 +228,23 @@ export function Hero() {
                                     ].map(({ icon: Icon, label }) => (
                                         <div
                                             key={label}
-                                            className="rounded-xl border border-border bg-background p-3 transition-colors hover:border-primary/40"
+                                            className="rounded-xl border border-white/10 bg-white/[0.03] p-3 transition-colors hover:border-primary/40 hover:bg-primary/5"
                                         >
                                             <Icon className="size-5 text-primary" />
-                                            <p className="mt-2 text-xs font-medium text-foreground">
+                                            <p className="mt-2 text-xs font-medium text-white">
                                                 {label}
                                             </p>
                                         </div>
                                     ))}
                                 </div>
 
-                                <div className="grid grid-cols-3 gap-2 border-t border-border pt-5">
+                                <div className="grid grid-cols-3 gap-2 border-t border-white/10 pt-5">
                                     {quickStats.map(({ value, label }) => (
                                         <div key={label} className="text-center">
-                                            <p className="font-mono text-xl font-bold text-foreground">
+                                            <p className="font-mono text-xl font-bold text-white">
                                                 {value}
                                             </p>
-                                            <p className="mt-0.5 text-[11px] leading-tight text-muted-foreground">
+                                            <p className="mt-0.5 text-[11px] leading-tight text-white/60">
                                                 {label}
                                             </p>
                                         </div>
@@ -219,30 +253,31 @@ export function Hero() {
                             </div>
                         </div>
 
-                        {/* Floating badges */}
-                        <div className="absolute -bottom-5 -left-4 hidden rounded-2xl border border-border bg-card px-4 py-3 shadow-xl sm:block lg:-left-8">
+                        {/* Floating badge — bottom-left */}
+                        <div className="absolute -bottom-5 -left-4 hidden rounded-2xl border border-white/10 bg-black/60 px-4 py-3 shadow-2xl shadow-black/50 backdrop-blur-xl sm:block lg:-left-8">
                             <div className="flex items-center gap-3">
-                                <div className="flex size-10 items-center justify-center rounded-xl bg-primary/10">
+                                <div className="flex size-10 items-center justify-center rounded-xl bg-primary/15">
                                     <RiShieldCheckFill className="size-5 text-primary" />
                                 </div>
                                 <div>
-                                    <p className="text-xs font-semibold text-foreground">
+                                    <p className="text-xs font-semibold text-white">
                                         Genuine parts
                                     </p>
-                                    <p className="text-[11px] text-muted-foreground">
+                                    <p className="text-[11px] text-white/60">
                                         Warranty included
                                     </p>
                                 </div>
                             </div>
                         </div>
 
-                        <div className="absolute -top-5 -right-3 hidden rounded-2xl border border-border bg-card px-4 py-3 shadow-xl sm:block lg:-right-6">
+                        {/* Floating badge — top-right */}
+                        <div className="absolute -top-5 -right-3 hidden rounded-2xl border border-white/10 bg-black/60 px-4 py-3 shadow-2xl shadow-black/50 backdrop-blur-xl sm:block lg:-right-6">
                             <div className="flex items-center gap-2">
                                 <span className="relative flex size-2.5">
-                                    <span className="absolute inline-flex size-full animate-ping rounded-full bg-primary opacity-60" />
+                                    <span className="absolute inline-flex size-full animate-ping rounded-full bg-primary opacity-75" />
                                     <span className="relative inline-flex size-2.5 rounded-full bg-primary" />
                                 </span>
-                                <p className="text-xs font-semibold text-foreground">
+                                <p className="text-xs font-semibold text-white">
                                     5–15 min arrival
                                 </p>
                             </div>
@@ -250,6 +285,14 @@ export function Hero() {
                     </div>
                 </div>
             </div>
+
+            {/* ============================================================
+                Bottom edge — subtle red separator
+            ============================================================ */}
+            <div
+                aria-hidden
+                className="pointer-events-none absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-primary/40 to-transparent"
+            />
         </section>
     );
 }
