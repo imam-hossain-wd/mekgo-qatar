@@ -1,5 +1,6 @@
 import { Coverage } from '@/components/view/Coverage/Coverage'
 import { EmergencyCTA } from '@/components/view/EmergencyCTA/EmergencyCTA'
+import { FeaturedServices } from '@/components/view/FeaturedServices/FeaturedServices'
 import { Hero } from '@/components/view/Hero/Hero'
 import { HowItWorks } from '@/components/view/HowItWorks/HowItWorks'
 import { Testimonials } from '@/components/view/Testimonials/Testimonials'
@@ -14,6 +15,7 @@ export default function HomePage() {
       <Hero />
       <TrustBar />
       <HowItWorks />
+      <FeaturedServices />
       <WhoWeAre />
       <WhyMekgo />
       <Coverage />
