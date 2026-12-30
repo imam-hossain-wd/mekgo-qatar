@@ -1,7 +1,6 @@
-import React from 'react'
+import ServicesPage from '@/components/Page/ServicePage/ServicePage'
+
 
 export default function page() {
-  return (
-    <div>page</div>
-  )
+  return <ServicesPage />
 }

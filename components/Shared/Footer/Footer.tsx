@@ -54,41 +54,6 @@ export function Footer() {
                 className="pointer-events-none absolute inset-0 -z-10 bg-[linear-gradient(to_right,oklch(0_0_0/0.03)_1px,transparent_1px),linear-gradient(to_bottom,oklch(0_0_0/0.03)_1px,transparent_1px)] bg-[size:56px_56px] [mask-image:linear-gradient(to_bottom,black,transparent_60%)]"
             />
 
-            {/* ============ EMERGENCY BANNER ============ */}
-            <div className="border-b border-border bg-secondary/40">
-                <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 px-4 py-5 sm:flex-row sm:px-6 lg:px-8">
-                    <div className="flex items-center gap-3 text-center sm:text-left">
-                        <span className="relative flex size-2.5 shrink-0">
-                            <span className="absolute inline-flex size-full animate-ping rounded-full bg-primary opacity-60" />
-                            <span className="relative inline-flex size-2.5 rounded-full bg-primary" />
-                        </span>
-                        <p className="text-sm font-medium text-foreground">
-                            Car emergency? We&apos;re{" "}
-                            <span className="text-primary">online 24/7</span> — response in{" "}
-                            {SiteConfig.responseTime}.
-                        </p>
-                    </div>
-                    <div className="flex items-center gap-2">
-                        <Link
-                            href={SiteConfig.numberCallLink}
-                            className="inline-flex h-9 items-center gap-1.5 rounded-lg bg-primary px-3.5 text-xs font-semibold text-primary-foreground transition-colors hover:bg-primary/90"
-                        >
-                            <RiPhoneLine className="size-3.5" />
-                            Call now
-                        </Link>
-                        <Link
-                            href={SiteConfig.whatsappCallLink}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-border bg-background px-3.5 text-xs font-semibold text-foreground transition-colors hover:bg-secondary"
-                        >
-                            <RiWhatsappLine className="size-3.5 text-[#25D366]" />
-                            WhatsApp
-                        </Link>
-                    </div>
-                </div>
-            </div>
-
             {/* ============ MAIN FOOTER GRID ============ */}
             <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8 lg:py-16">
                 <div className="grid gap-10 lg:grid-cols-12 lg:gap-8">
@@ -280,17 +245,6 @@ export function Footer() {
                                 <Icon className="size-4" />
                             </Link>
                         ))}
-                    </div>
-
-                    {/* Back to top + credit */}
-                    <div className="flex items-center gap-4">
-                        <span className="hidden items-center gap-1 text-xs text-muted-foreground sm:inline-flex">
-                            Built by{" "}
-                            <span className="font-medium text-foreground">
-                                {SiteConfig.authorName}
-                            </span>
-                        </span>
-                        <BackToTopButton />
                     </div>
                 </div>
             </div>
