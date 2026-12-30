@@ -59,10 +59,10 @@ export function Navbar() {
         <>
             <header
                 className={[
-                    "fixed inset-x-0 top-0 z-50 transition-all duration-300",
-                    isScrolled
-                        ? "border-b border-border/60 bg-background/80 backdrop-blur-xl supports-[backdrop-filter]:bg-background/70"
-                        : "border-b border-transparent bg-background/0",
+                    "fixed inset-x-0 top-0 z-50 transition-all duration-300 bg-white text-black",
+                    // isScrolled
+                    //     ? "border-b border-border/60 bg-white backdrop-blur-xl supports-[backdrop-filter]:bg-background/70"
+                    //     : "border-b border-transparent bg-background/0",
                 ].join(" ")}
             >
                 <nav
@@ -93,10 +93,10 @@ export function Navbar() {
                                         href={href}
                                         aria-current={active ? "page" : undefined}
                                         className={[
-                                            "relative inline-flex items-center rounded-lg px-3.5 py-2 text-sm font-medium transition-colors",
+                                            "relative inline-flex items-center rounded-lg px-3.5 py-2 text-sm font-medium transition-colors text-black",
                                             active
                                                 ? "text-primary"
-                                                : "text-muted-foreground hover:text-foreground",
+                                                : " hover:text-foreground",
                                         ].join(" ")}
                                     >
                                         {name}
@@ -175,7 +175,7 @@ export function Navbar() {
                         <span className="flex size-9 items-center justify-center rounded-xl bg-primary text-primary-foreground">
                             <RiToolsLine className="size-5" />
                         </span>
-                        <span className="text-base font-semibold tracking-tight text-foreground">
+                        <span className="text-base font-semibold tracking-tight ">
                             {SiteConfig.brandName}
                         </span>
                     </Link>
